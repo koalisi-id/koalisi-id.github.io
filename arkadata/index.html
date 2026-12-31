@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arkadata — Riset dan Strategi Media Sosial</title>
 <meta name="description" content="Arkadata menelusuri isu, membaca opini publik, dan membantu pengusaha, tokoh publik, serta organisasi menentukan respons di media sosial.">
-<meta name="theme-color" content="#061331">
+<meta name="theme-color" content="#040f26">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#061331;--blue:#124bee;--aqua:#60f5d4;--line:#d6dfee}
+:root{--ink:#040f26;--blue:#124bee;--aqua:#60f5d4;--line:#d6dfee}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--ink)}
 a{color:inherit;text-decoration:none}
@@ -27,7 +27,7 @@ nav a:hover,.textlink:hover{color:var(--aqua)}
 .btn i,.textlink i{font:22px/1 Arial}
 header .btn{padding:11px 18px;font-size:14px;gap:16px}
 .menu{display:none}
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 49% 90% at 76% 50%,#092767,transparent)}
+.hero{position:relative;overflow:hidden}
 .intro{min-height:clamp(560px,45vw,690px);display:flex;flex-direction:column;justify-content:center;align-items:start;padding:76px 0;position:relative;z-index:1;pointer-events:none}
 .actions a{pointer-events:auto}
 .tag{display:flex;align-items:center;gap:12px;color:var(--blue);font:bold 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.45px}
@@ -41,8 +41,8 @@ h1 span{color:var(--aqua)}
 .textlink{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:bold}
 figure{position:absolute;margin:0;width:min(55vw,855px);height:100%;top:0;left:calc(50% - 2vw)}
 .hero{isolation:isolate}
-canvas{mix-blend-mode:screen}
-.motion{position:absolute;right:13%;bottom:6%;width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;background:#06133180;color:white}
+
+.motion{position:absolute;right:13%;bottom:6%;width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;background:#040f2680;color:white}
 .motion:hover,.motion:focus-visible{border-color:var(--aqua);color:var(--aqua)}
 .motion:before{content:"";width:4px;height:12px;border-inline:3px solid}
 .motion.paused:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid;margin-left:3px}
@@ -72,14 +72,14 @@ details p{padding:0 30px 26px 41px}
 .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 article{padding:35px;background:#f1f5fc;border-radius:14px}
 article p,.copy p{margin-top:14px}
-.dark article{background:#102451}
+.dark article{background:var(--ink);border:1px solid #ffffff38}
 article h3{margin-top:15px}
 .note{margin-top:28px;font-size:15px}
 #tentang{background:#f2f6fc}
 .copy h3{margin-top:26px;font-size:21px}
-#kerja{background:#103fc3}
+
 #kerja .cols{grid-template-columns:repeat(3,1fr);margin:40px 0}
-#kerja article{padding:25px 0 0;border-radius:0;border-top:1px solid #ffffff70;background:transparent}
+#kerja article{padding:25px 0 0;border-radius:0;border:0;border-top:1px solid #ffffff70;background:transparent}
 #kerja p{color:#eef4ff}
 footer{padding:28px 0;font-size:14px}
 @media(max-width:950px){
@@ -97,7 +97,7 @@ header .btn{margin-left:auto;padding:9px 12px;font-size:13px;gap:7px}
 .menu{display:block;font-size:24px;margin-left:12px;padding:3px}
 nav{display:none;position:absolute;top:100%;left:-8%;width:116%;background:var(--ink);padding:22px 7% 30px;align-items:start;flex-direction:column;font-size:17px}
 nav.open{display:flex}
-.hero{background:radial-gradient(ellipse 65% 38% at 50% 76%,#092767,transparent)}
+
 .intro{padding:52px 0 0;min-height:auto}
 .intro p{max-width:520px;font-size:16px}
 .tag{font-size:10px;letter-spacing:1px}
@@ -117,13 +117,34 @@ details p{padding-left:31px;padding-right:0}
 }
 @media(max-width:390px){.actions{gap:14px}.actions a{font-size:13px}.actions .btn{padding:12px}.brand{font-size:22px}header .btn{padding:8px}.menu{margin-left:5px}h1{font-size:9.6vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#demo{padding-top:0}
+.panel{border:1px solid #ffffff38;padding:clamp(16px,3vw,42px);border-radius:16px}
+.panel .row{flex-wrap:wrap;gap:18px}
+.panel h3{margin-top:8px}
+.filters{display:flex;gap:4px;flex-wrap:wrap}
+.filters button{border:1px solid #ffffff45;padding:10px 15px;font-size:14px;border-radius:24px}
+.filters button[aria-pressed=true]{background:var(--aqua);color:var(--ink)}
+.plot{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;align-items:center;margin-top:32px}
+.bars{display:flex;height:230px;background:repeating-linear-gradient(to top,transparent 0 44px,#ffffff17 44px 45px);border-bottom:1px solid #ffffff40;margin:0 0 35px}
+.bars button{height:100%;flex:1;position:relative;display:flex;align-items:end;justify-content:center;padding:0}
+.bars b{width:58%;background:#537df6;position:relative;transition:height .42s ease,background .2s;border-radius:5px 5px 0 0}
+.bars button:hover b,.bars button[aria-pressed=true] b{background:var(--aqua)}
+.bars small,.bars span{position:absolute;bottom:-28px;font-size:14px;left:50%;transform:translateX(-50%)}
+.bars span{bottom:calc(100% + 6px)}
+.panel .note{margin-top:14px}
+.panel output{display:block}
+.panel output strong{display:block;color:var(--aqua);font-size:34px;letter-spacing:-1px}
+.panel output p{font-size:16px;margin-top:10px}
+.metric{font-weight:700;letter-spacing:-.055em;font-size:clamp(36px,4vw,60px);margin-top:22px;color:#1549c4;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.plot{grid-template-columns:1fr;gap:14px}.filters button{padding:10px;font-size:13px}.bars{height:190px}.bars small,.bars span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bars b{transition:none}}
 </style>
 </head>
 <body id="atas">
 <div class="dark">
 <header class="wrap">
 <a class="brand" href="#atas"><svg viewBox="-20 -20 40 40" aria-hidden="true" id="mark"></svg>arkadata</a>
-<nav id="nav"><a href="#layanan">Layanan</a><a href="#metode">Metode</a><a href="#kasus">Studi kasus</a><a href="#tentang">Tentang kami</a></nav>
+<nav id="nav"><a href="#layanan">Layanan</a><a href="#metode">Metode</a><a href="#demo">Demo</a><a href="#kasus">Studi kasus</a><a href="#tentang">Tentang kami</a></nav>
 <a class="btn" href="#kerja">Kerja sama <i>↗</i></a>
 <button class="menu" aria-label="Menu navigasi" aria-expanded="false" aria-controls="nav">☰</button>
 </header>
@@ -159,10 +180,18 @@ details p{padding-left:31px;padding-right:0}
 <article><div class="tag">01 / Pemantauan</div><h3>Arka Pantau</h3><p>Alat internal kami mengumpulkan unggahan dan komentar publik berdasarkan kata kunci, kanal, dan periode. Kami menandai konten berulang dan lonjakan percakapan dibandingkan pola harian.</p></article>
 <article><div class="tag">02 / Analisis</div><h3>Arka Telaah</h3><p>Arka Telaah mengelompokkan topik dan memberi label sentimen awal. Analis membaca sampel dari tiap kelompok untuk memeriksa konteks, terutama sindiran dan unggahan ulang.</p></article>
 </div><p class="note">Satu akun bisa mengirim banyak komentar. Kami menghitung akun dan unggahan secara terpisah, lalu membatasi kesimpulan pada percakapan yang terpantau.</p></div></section>
+<section id="demo" class="dark"><div class="wrap panel">
+<div class="row"><div><div class="tag">Demo Arka Pantau · Data simulasi</div><h3>Kapan isu label kemasan mulai ramai?</h3></div>
+<div class="filters" role="group" aria-label="Pilih platform"><button>Semua</button><button>Instagram</button><button>TikTok</button><button>X</button></div></div>
+<p class="note">Pilih platform dan ketuk batang untuk melihat apa yang dibahas setiap hari.</p>
+<div class="plot"><div class="bars" role="group" aria-label="Jumlah unggahan dan komentar per hari"></div>
+<output aria-live="polite" aria-atomic="true"></output></div>
+<p class="note">Setiap unggahan dan komentar dihitung satu kali. Satu akun bisa berkontribusi lebih dari sekali.</p>
+</div></section>
 <section id="kasus" class="wrap"><div class="tag">Studi kasus ilustratif</div><h2>Dua keputusan di media sosial</h2>
 <div class="cols">
-<article><div class="tag">Reputasi pengusaha</div><h3>Apa yang membuat orang mengenal keahlian seorang pendiri?</h3><p>Sebagian besar unggahan tentang pendiri usaha pangan menyoroti diskon. Di kolom komentar, pengikut justru sering bertanya tentang label kemasan.</p><p>Kami mengubah pertanyaan itu menjadi seri video Instagram dan tulisan LinkedIn tentang keputusan pengembangan produk.</p><p><strong>Dalam dua periode 30 hari,</strong> proporsi unggahan yang membahas keahliannya naik dari 24% (6 dari 25) menjadi 55% (22 dari 40).</p></article>
-<article><div class="tag">Verifikasi klaim pemilu</div><h3>Apakah angka 62% yang viral cukup untuk mengumumkan kemenangan?</h3><p>Angka itu berasal dari jajak pendapat Instagram Stories milik pendukung. Peserta memilih sendiri untuk ikut dan status mereka sebagai pemilih belum terverifikasi.</p><p>Kami menyarankan tim calon bupati menunggu penetapan resmi sebelum mengunggah klaim kemenangan.</p><p><strong>Hasil resmi menunjukkan 52% suara sah.</strong> Tim memperbarui angka dalam draf unggahan dan menyertakan tautan keputusan KPU.</p></article>
+<article><div class="tag">Reputasi pengusaha</div><h3>Apa yang membuat orang mengenal keahlian seorang pendiri?</h3><p>Sebagian besar unggahan tentang pendiri usaha pangan menyoroti diskon. Di kolom komentar, pengikut justru sering bertanya tentang label kemasan.</p><p>Kami mengubah pertanyaan itu menjadi seri video Instagram dan tulisan LinkedIn tentang keputusan pengembangan produk.</p><div class="metric"><span>24</span>% → <span>55</span>%</div><p>Dalam 30 hari sebelum seri terbit, 6 dari 25 unggahan tentang pendiri membahas keahliannya. Dalam 30 hari berikutnya, jumlahnya menjadi 22 dari 40 unggahan.</p></article>
+<article><div class="tag">Verifikasi klaim pemilu</div><h3>Apakah angka 62% yang viral cukup untuk mengumumkan kemenangan?</h3><p>Angka itu berasal dari jajak pendapat Instagram Stories milik pendukung. Peserta memilih sendiri untuk ikut dan status mereka sebagai pemilih belum terverifikasi.</p><p>Kami menyarankan tim calon bupati menunggu penetapan resmi sebelum mengunggah klaim kemenangan.</p><div class="metric"><span>52</span>%</div><p><strong>Perolehan suara sah menurut hasil resmi.</strong> Tim memperbarui angka dalam draf unggahan dan menyertakan tautan keputusan KPU.</p></article>
 </div></section>
 <section id="tentang"><div class="wrap grid">
 <div><div class="tag">Tentang kami</div><h2>Arkadata</h2><p>Sejak 2024, Arkadata bernaung di bawah Yayasan Kolaborasi Aksi Indonesia. Sebagian pendapatan jasa kami mendukung program pendidikan dan pemberdayaan masyarakat yang dikelola yayasan.</p></div>
@@ -188,10 +217,16 @@ for(let n=0;n<36;n++){
 const r=16+3*cos(n*PI/6);
 document.querySelector('#mark').innerHTML+='<path transform="rotate('+10*n+')" stroke="'+(n%3?'#60f5d4':'#72acff')+'" stroke-width="1.8" d="M7 0H'+r+'"/>';
 }
-const canvas=document.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false});
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d');
 const tau=2*PI,period=36000,reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const pause=document.querySelector('.motion');
 let frame=0,elapsed=0,previous=null,visible=false,paused=reduce.matches;
+let mx=0,my=0,tx=0,ty=0,hover=0,aim=0;
+canvas.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||paused)return;
+ tx=e.offsetX/canvas.clientWidth-.5;ty=e.offsetY/canvas.clientHeight-.5;aim=1;
+});
+canvas.addEventListener('pointerleave',()=>{aim=tx=ty=0});
 let W,H,k,sky,pixels,data,rows,cols,points;
 // Store the tube cross sections once. Only their centers and light change per frame.
 function resize(){
@@ -217,16 +252,18 @@ function resize(){
  }
  pixels=c.createImageData(W,H);data=pixels.data;
  sky=new Uint8ClampedArray(data.length);
- new Uint32Array(sky.buffer).fill(0xff000000);
+ 
  let seed=39;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
  for(let i=0;i<1250;i++){
   const n=4*Math.floor(rand()*W*H),a=rand()*.65;
-  sky[n]=93*a;sky[n+1]=160*a;sky[n+2]=255*a;
+  sky[n]=93;sky[n+1]=160;sky[n+2]=255;sky[n+3]=255*a;
  }
  draw();
 }
 function dot(n,a,r,g){
- data[n]+=r*a;data[n+1]+=g*a;data[n+2]+=255*a;
+ if(a<.006)return;
+ if(!data[n+3]){data[n]=4;data[n+1]=15;data[n+2]=38}
+ data[n]+=r*a;data[n+1]+=g*a;data[n+2]+=255*a;data[n+3]=255;
 }
 function draw(){
  if(!data)return;
@@ -244,7 +281,14 @@ function draw(){
    const a=radius+points[p++],z=lift+points[p++];
    const mint=(.5+.5*cos(hue+points[p++]))**2;
    const power=glow*points[p++],offset=ripple*points[p++];
-   const x=W*.49+dx*(a+offset),y=H*.49+dy*(a+offset)+z*.57*k;
+   let x=W*.49+dx*(a+offset),y=H*.49+dy*(a+offset)+z*.57*k;
+   if(hover>.001){
+    const rx=x-W*(.5+mx),ry=y-H*(.5+my);
+    const f=Math.max(0,1-(rx*rx+ry*ry)/(18000*k*k));
+    x+=hover*(mx*z*k*.18+rx*f*f*.36);
+    y+=hover*(my*z*k*.18+ry*f*f*.36);
+   }
+   if(x<0||x>=W-1||y<0||y>=H-1)continue;
    const X=x|0,Y=y|0,n=4*(Y*W+X),fx=x-X,fy=y-Y;
    const r=15+25*mint,g=69+169*mint;
    dot(n,power*(1-fx)*(1-fy),r,g);dot(n+4,power*fx*(1-fy),r,g);
@@ -258,6 +302,8 @@ function tick(now){
  const delta=now-previous;
  if(delta>=32){
   elapsed=(elapsed+Math.min(delta,100))%period;
+  const ease=1-Math.exp(-delta/160);
+  mx+=(tx-mx)*ease;my+=(ty-my)*ease;hover+=(aim-hover)*ease;
   previous=now;draw();
  }
  frame=requestAnimationFrame(tick);
@@ -274,5 +320,65 @@ document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
 new ResizeObserver(resize).observe(canvas);
 sync();
+// Simulated daily counts for the public demo.
+const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const networks=[[18,22,34,96,74,42,26],[8,12,26,63,125,58,37],[12,15,47,85,52,31,15]];
+const topics=[
+ 'Pembeli membagikan foto kemasan baru dan menanyakan perubahan desain.',
+ 'Pembeli membandingkan label baru dengan kemasan lama.',
+ 'Potongan video mulai beredar. Beberapa komentar mempertanyakan informasi alergen.',
+ 'Akun kuliner membagikan ulang potongan video. Periksa rekaman utuh sebelum menjawab.',
+ 'Pertanyaan tentang alergen mendominasi diskusi. Tunjukkan letak informasi itu pada label baru.',
+ 'Pembeli membagikan klarifikasi produsen. Pantau pertanyaan yang belum terjawab.',
+ 'Percakapan beralih ke stok kemasan baru. Tambahkan informasi distribusi pada jawaban umum.'
+];
+const filters=[...document.querySelectorAll('.filters button')],bars=document.querySelector('.bars'),out=document.querySelector('#demo output');
+let series,channel;
+const buttons=days.map((day,i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<b><span></span></b><small>'+day+'</small>';
+ btn.onclick=()=>selectDay(i);bars.append(btn);return btn;
+});
+function selectDay(i){
+ buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+ const n=series[i],diff=n-series[i-1];
+ const change=i?Math.abs(diff)+' '+(diff>0?'lebih banyak':'lebih sedikit')+' dari kemarin.':'Hari pertama pemantauan.';
+ out.innerHTML='<div class="tag">'+['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'][i]+' · '+(channel?filters[channel].textContent:'Semua platform')+'</div><strong>'+n+' unggahan dan komentar</strong>'+change+'<p>'+topics[i]+'</p>';
+}
+function selectChannel(index){
+ channel=index;
+ filters.forEach((btn,j)=>btn.setAttribute('aria-pressed',index===j));
+ series=index?networks[index-1]:days.map((_,i)=>networks.reduce((sum,row)=>sum+row[i],0));
+ const peak=Math.max(...series);
+ buttons.forEach((btn,i)=>{
+  btn.firstChild.style.height=series[i]/300*100+'%';
+  btn.querySelector('span').textContent=series[i];
+  btn.setAttribute('aria-label',days[i]+', '+series[i]+' unggahan dan komentar');
+ });
+ selectDay(series.indexOf(peak));
+}
+filters.forEach((btn,i)=>btn.onclick=()=>selectChannel(i));
+selectChannel(0);
+const reveal=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  const item=entry.target;
+  reveal.unobserve(item);
+  if(reduce.matches)continue;
+  if(item.matches('.metric')){
+   const nums=[...item.children],ends=nums.map(n=>+n.textContent);
+   const start=performance.now();
+   function count(time){
+    const progress=reduce.matches?1:Math.min(1,Math.max(0,(time-start)/950));
+    nums.forEach((n,i)=>n.textContent=Math.round(ends[i]*(1-(1-progress)**3)));
+    if(progress<1)requestAnimationFrame(count);
+   }
+   requestAnimationFrame(count);
+  }else if(item.animate){
+   item.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:620,easing:'ease-out'});
+  }
+ }
+},{rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('main h2,main article,.panel,.copy,details,.metric').forEach(item=>reveal.observe(item));
 </script>
 </body></html>
